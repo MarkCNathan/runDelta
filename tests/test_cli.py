@@ -98,6 +98,16 @@ class CliTest(unittest.TestCase):
             self.assertEqual(db.baseline("default")["id"], 1)
             self.assertTrue(db.get(3)["errors"])
 
+    def test_measurement_legend_follows_diff_arguments(self):
+        self.invoke("record", "--quiet", *self.command)
+        self.invoke("compare", "--quiet", "--", sys.executable, "-c", "print(2)")
+        for before, after in (("1", "2"), ("2", "1")):
+            with self.subTest(before=before, after=after):
+                self.invoke("diff", before, after, "--html", "view.html")
+                report = Path("view.html").read_text(encoding="utf-8")
+                self.assertIn(f"Top bar: Before (#{before})", report)
+                self.assertIn(f"Bottom bar: After (#{after})", report)
+
     def test_report_escaping(self):
         self.invoke("record", "--quiet", *self.command)
         self.invoke("compare", "--quiet", "--html", "view.html",

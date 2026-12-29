@@ -55,7 +55,7 @@ pre span{padding:0 20px;display:block;min-height:1.7em}
 .location{color:var(--accent)}
 #empty{padding:20px;color:var(--muted)}
 footer{font-size:13px;padding-top:18px;margin-top:32px}
-@media(max-width:680px){.runs{grid-template-columns:1fr}td,th{padding:12px 8px}.bars{display:none}table{font-size:12px}main,nav{width:calc(100% - 24px)}nav small{font-size:10px}}
+@media(max-width:680px){.runs{grid-template-columns:1fr}td,th{padding:12px 8px}.bars,.bar-legend{display:none}table{font-size:12px}main,nav{width:calc(100% - 24px)}nav small{font-size:10px}}
 </style>
 </head>
 <body>
@@ -64,7 +64,7 @@ footer{font-size:13px;padding-top:18px;margin-top:32px}
 <h1>Run #$left <span>→</span> Run #$right</h1>
 $warnings
 <div class="runs">$runs</div>
-<div class="tools"><h2>Measurements</h2><small>Gray marks the earlier run. Purple marks the later run.</small></div>
+<div class="tools"><h2>Measurements</h2><small class="bar-legend">Top bar: Before (#$left) · Bottom bar: After (#$right)</small></div>
 <section><table>
 <thead><tr><th>Metric</th><th class="bars">Relative magnitude</th><th>Before</th><th>After</th><th>Change</th></tr></thead>
 <tbody>$rows</tbody></table></section>
