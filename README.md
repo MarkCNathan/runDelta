@@ -154,6 +154,8 @@ rundelta compare --markdown summary.md --fail-on-change
 rundelta diff 1 2 --markdown summary.md
 ```
 
+Check above the table for warnings about incomplete capture or different watch lists or metrics paths. If capture was incomplete, a zero change count can miss differences.
+
 A failing check still writes the summary. Both `--fail-on-change` and `--max-slowdown` also work with `diff`. Without checks, a read-only diff of two complete snapshots returns success even if the original commands failed.
 
 ## Storage and measurement limits

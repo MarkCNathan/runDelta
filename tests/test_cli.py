@@ -131,6 +131,30 @@ class CliTest(unittest.TestCase):
                     "--", sys.executable, "-c", "exit(7)", code=7)
         self.assertIn("exit changes: 1", path.read_text(encoding="utf-8"))
 
+    def test_markdown_capture_warnings(self):
+        private = "private-missing.json"
+        self.invoke("record", "--quiet", *self.command)
+        self.invoke("record", "--quiet", "--metrics", private, *self.command, code=2)
+        self.invoke("record", "--quiet", "--watch", "private.txt", *self.command)
+        path = Path("summary.md")
+        for before, after, incomplete, mismatch in (
+            ("1", "1", False, False),
+            ("2", "2", True, False),
+            ("1", "3", False, True),
+            ("1", "2", True, True),
+            ("2", "1", True, True),
+        ):
+            with self.subTest(before=before, after=after):
+                self.invoke("diff", before, after, "--markdown", str(path),
+                            code=2 if incomplete else 0)
+                summary = path.read_text(encoding="utf-8")
+                header, table = summary.split("| Measurement |", 1)
+                self.assertEqual("Capture incomplete" in header, incomplete)
+                self.assertEqual("different capture settings" in header, mismatch)
+                self.assertNotIn("Warning", table)
+                for secret in (private, "private.txt", "print('first')", sys.executable):
+                    self.assertNotIn(secret, summary)
+
     def test_markdown_measurements_and_names(self):
         self.invoke("record", "--quiet", *self.command)
         with History() as db:
