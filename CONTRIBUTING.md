@@ -33,8 +33,8 @@ python -m playwright install chromium
 python -m unittest tests.test_report_controls -v
 ```
 
-Look for two lines ending in `ok`, then `Ran 2 tests` and `OK`.
-`OK (skipped=2)` means the tests never ran. Check that you installed
+Look for each test to end in `ok`, followed by a summary of `OK`.
+If the summary reports skipped tests, check that you installed
 Playwright with the same Python that runs the tests. If the browser
 executable is missing, rerun `python -m playwright install chromium`
 from that environment, especially after upgrading Playwright.
