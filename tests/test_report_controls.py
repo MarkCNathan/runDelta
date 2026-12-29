@@ -82,3 +82,11 @@ class ReportControlsTest(unittest.TestCase):
         self.assertEqual(self.page.locator("#empty").inner_text(), "No output, file or exit differences.")
         self.assertTrue(self.page.locator("#match-count").is_hidden())
         self.assertEqual(self.page.get_by_role("status").inner_text(), "No output, file or exit differences.")
+
+    def test_follows_system_color_scheme(self):
+        self.render("stdout")
+        background = "getComputedStyle(document.body).backgroundColor"
+        self.page.emulate_media(color_scheme="light")
+        self.assertEqual(self.page.evaluate(background), "rgb(245, 246, 250)")
+        self.page.emulate_media(color_scheme="dark")
+        self.assertEqual(self.page.evaluate(background), "rgb(15, 18, 32)")
